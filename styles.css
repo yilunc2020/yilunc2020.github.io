@@ -270,7 +270,7 @@ h1 [lang="zh-Hans"] {
 @media (min-width: 32rem) {
   .bio strong:not(.topics), .bio a { white-space: nowrap; }
 }
-.bio a, .entry p a, .project h3 > a, .philosophy-links a {
+.bio a, .entry p a, .project h3 > a {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: .19em;
@@ -317,19 +317,13 @@ h1 [lang="zh-Hans"] {
 }
 .entry h2 svg { width: 1.725rem; height: 1.725rem; stroke-width: 1.5; }
 .entry p { margin-top: 1rem; max-width: 50rem; }
-.entry .section-intro, .philosophy-links {
+.entry .section-intro {
   margin-top: .8rem;
   font-size: clamp(1rem, 1.5vw, 1.0625rem);
   line-height: 1.6;
   letter-spacing: -.005em;
 }
 #takes .section-intro a { white-space: nowrap; }
-.philosophy-links {
-  margin-bottom: 0;
-  padding-inline-start: 1.25em;
-}
-.philosophy-links li::marker { color: var(--secondary); }
-.philosophy-links li + li { margin-top: .4rem; }
 
 /* Put the dates on one side of the rule and the narrative on the other. */
 .timeline {
@@ -1038,7 +1032,7 @@ footer {
 @media (hover: hover) {
   nav a:hover { color: var(--ink); }
   nav a:hover::after { transform: none; }
-  .bio a:hover, .entry p a:hover, .project h3 > a:hover, .philosophy-links a:hover { text-decoration-color: currentColor; }
+  .bio a:hover, .entry p a:hover, .project h3 > a:hover { text-decoration-color: currentColor; }
   .theme:hover { color: var(--secondary); }
   .profiles a:hover {
     color: var(--ink);
