@@ -236,7 +236,8 @@ h1 [lang="zh-Hans"] {
   vertical-align: .8em;
 }
 .mission a { padding: .4rem .25rem; }
-.mission a:is(:hover, :focus-visible) {
+.mission a:is(:hover, :focus-visible),
+.experience-detail sup a:is(:hover, :focus-visible) {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: .19em;
@@ -424,6 +425,18 @@ h1 [lang="zh-Hans"] {
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: 0;
+}
+.experience-detail sup {
+  font-size: .7em;
+  line-height: 0;
+  vertical-align: .56em;
+  letter-spacing: normal;
+}
+.experience-detail sup a {
+  color: var(--secondary);
+  text-decoration: none;
+  padding: .3rem .25rem;
+  margin-inline: -.08rem -.25rem;
 }
 .experience-detail p {
   margin-top: .325rem;
