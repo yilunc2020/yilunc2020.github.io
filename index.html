@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en" id="home">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yilun Chen | 陈逸伦 · Robotics &amp; Machine Learning</title>
+  <meta name="description" content="Yilun Chen is a Staff Machine Learning Scientist on Tesla’s SuperIntelligence team, working on simulation, reinforcement learning, and sim-to-real transfer for Optimus.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/yc.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/display-regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/cjk-name-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/mission-italic.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/roboto-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      const theme = localStorage.getItem('yc-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="wordmark" href="#home" aria-label="Yilun Chen home">Yilun Chen</a>
+      <nav aria-label="Sections">
+        <span class="nav-group">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#media">Media</a>
+          <a href="#takes">Takes</a>
+        </span>
+        <span class="nav-group">
+          <a href="#community">Community</a>
+          <a href="#philosophy">Philosophy</a>
+          <a href="#personal">Personal</a>
+        </span>
+      </nav>
+      <button type="button" class="theme" aria-label="Switch to dark mode">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 13.2A9.3 9.3 0 0 1 10.8 3 9.2 9.2 0 1 0 21 13.2Z"/>
+        </svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.3"/>
+          <path d="M12 1v2.3M12 20.7V23M1 12h2.3M20.7 12H23M4.2 4.2l1.6 1.6m12.4 12.4 1.6 1.6m0-15.6-1.6 1.6M5.8 18.2l-1.6 1.6"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="about" aria-label="About" tabindex="-1">
+      <div class="portrait">
+        <img src="assets/yilun-chen.webp" alt="Yilun Chen" width="1284" height="1926" fetchpriority="high">
+      </div>
+
+      <div class="intro">
+        <h1>Yilun Chen <span class="divider" aria-hidden="true">|</span> <span lang="zh-Hans">陈逸伦</span></h1>
+        <blockquote class="mission" cite="https://x.com/elonmusk/status/1228538213653835776">Run a physics sim long enough &amp; you’ll get <span class="keep">intelligence<sup><a href="https://x.com/elonmusk/status/1228538213653835776" target="_blank" rel="noopener noreferrer" aria-label="Reference 1, Elon Musk’s original post on X" title="Elon Musk on X">[1]</a></sup></span></blockquote>
+      </div>
+
+      <div class="bio">
+        <p>I’m a <strong>Staff Machine Learning Scientist</strong> on <strong><a href="https://www.tesla.com/SI" target="_blank" rel="noopener noreferrer">Tesla’s SuperIntelligence team</a></strong>, building the <strong><a href="https://x.com/Tesla_Optimus" target="_blank" rel="noopener noreferrer">Optimus</a></strong> humanoid robot. I help drive research and engineering in <strong class="topics">large-scale simulation, reinforcement learning, and sim-to-real transfer</strong> for general-purpose loco-manipulation. <span class="keep">I co-created</span> the Optimus AI simulation platform, led its adoption across Tesla and drove results for diverse loco-manipulation via <span class="keep">closed-loop RL.</span></p>
+
+        <p>Before <a href="https://x.com/yilun_chen_/status/1995009665705676937" target="_blank" rel="noopener noreferrer">joining Tesla from Apple</a>, I spent seven years building robots and self-driving vehicles at <strong>Apple, Lyft, and Uber</strong>. I hold an M.S. from <strong>Carnegie Mellon University</strong> (2018) and a B.E. from <strong>Tsinghua University</strong> (2016).</p>
+
+        <p>I believe our generation will make general-purpose humanoid robots a reality. I’m building toward a future where robots take on tedious, repetitive work and people have the freedom to choose how they spend their lives.</p>
+
+        <p>On <a href="https://x.com/yilun_chen_" target="_blank" rel="noopener noreferrer">X</a>, I run <strong><a href="https://x.com/EmbodiedAIRead" target="_blank" rel="noopener noreferrer">Embodied AI Reading Notes</a></strong> and share my <a href="#takes">takes</a> on the robotics industry. I’m also an <a href="#tennis">active tennis player</a> in the Bay Area.</p>
+      </div>
+
+      <div class="profiles" role="group" aria-label="Contact and profiles">
+        <a href="https://www.linkedin.com/in/yilunc2016/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8.15 19H5.1V9.25h3.05ZM6.62 7.92a1.76 1.76 0 1 1 0-3.52 1.76 1.76 0 1 1 0 3.52ZM19.1 19h-3.03v-4.74c0-1.13-.03-2.6-1.58-2.6-1.59 0-1.83 1.24-1.83 2.52V19H9.64V9.25h2.9v1.33h.04c.4-.77 1.39-1.57 2.86-1.57 3.06 0 3.66 2.02 3.66 4.65Z"/></svg>
+        </a>
+        <a href="https://x.com/yilun_chen_" aria-label="X @yilun_chen_" title="@yilun_chen_ on X" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.8 2H22l-7.66 8.75L23.35 22h-7.07l-5.53-7.22L4.43 22H1.22l8.05-9.19L.63 2h7.26l5.02 6.63Zm-1.12 18h1.96L6.88 3.9H4.77Z"/></svg>
+        </a>
+        <a href="mailto:chenyilun12@gmail.com" aria-label="Email Yilun Chen at chenyilun12@gmail.com" title="chenyilun12@gmail.com">
+          <svg class="envelope" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="4.25" width="20" height="15.5" rx="2.2"/>
+            <path d="m3 6 7.68 6.16a2.1 2.1 0 0 0 2.64 0L21 6"/>
+          </svg>
+        </a>
+        <a href="https://scholar.google.com/citations?user=QHI0DKAAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener noreferrer">
+          <svg class="scholar" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M0 9.4 12 0l12 9.4-4.66 3.64a8.08 8.08 0 0 0-14.68 0Z"/>
+            <circle cx="12" cy="16.48" r="6.94"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="entry" id="experience" aria-labelledby="experience-title" tabindex="-1">
+      <h2 id="experience-title">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="6.5" width="20" height="14.25" rx="2.5"/>
+          <path d="M8.25 6.5V4.75A1.75 1.75 0 0 1 10 3h4a1.75 1.75 0 0 1 1.75 1.75V6.5M2 11.3c5.5 2.55 14.5 2.55 20 0M12 12.4v2.1"/>
+        </svg>
+        Experience
+      </h2>
+      <svg aria-hidden="true" style="position:absolute;width:0;height:0">
+        <defs>
+          <!-- Use the low green channel of the red and pink marks to drop their white backdrop on dark pages. -->
+          <filter id="clear-logo-paper" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+            <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 -1.2 0 1.2 0"/>
+          </filter>
+        </defs>
+      </svg>
+      <ol class="timeline" role="list">
+        <li>
+          <span class="period"><time datetime="2025-11">Nov 2025</time> – Present</span>
+          <span class="org-mark"><img class="tesla-mark" src="assets/experience/tesla.png" width="256" height="255" alt="" loading="lazy"></span>
+          <div class="experience-detail">
+            <h3>Tesla <span>Staff Machine Learning Scientist</span></h3>
+            <p>My work on <a href="https://x.com/Tesla_Optimus" target="_blank" rel="noopener noreferrer">Optimus</a> spans the full ML stack, from pretraining and closed-loop RL to designing evaluation metrics and deploying models on the robot. I also build simulation and ML infrastructure for real2sim2real.</p>
+          </div>
+        </li>
+        <li>
+          <span class="period"><time datetime="2022-01">Jan 2022</time> – <time datetime="2025-11">Nov 2025</time></span>
+          <span class="org-mark"><img class="mono-mark" src="assets/experience/apple.png" width="256" height="256" alt="" loading="lazy"></span>
+          <div class="experience-detail">
+            <h3>Apple <span>Tech Lead &amp; Research Scientist</span></h3>
+            <p>In Apple’s Special Project Group, I worked on photorealistic scene generation, generative models of agent behavior, and RL for autonomous systems. I later joined the robotics research team to work on foundation models, VLAs, sim2real, dexterous manipulation, and whole-body control for humanoids.</p>
+          </div>
+        </li>
+        <li>
+          <span class="period"><time datetime="2020-02">Feb 2020</time> – <time datetime="2022-01">Jan 2022</time></span>
+          <span class="org-mark"><img class="lyft-mark" src="assets/experience/lyft.png" width="256" height="204" alt="" loading="lazy"></span>
+          <div class="experience-detail">
+            <h3>Lyft <span>Tech Lead</span></h3>
+            <p>I co-designed and implemented <a href="https://www.woven.toyota/en/news/20211105/" target="_blank" rel="noopener noreferrer">Lyft’s first ML-driven end-to-end planner in production</a>. I shipped the lane-change feature and led the team’s work on the ML training pipeline and experiments with scenario data.</p>
+          </div>
+        </li>
+        <li>
+          <span class="period"><time datetime="2018-07">Jul 2018</time> – <time datetime="2020-02">Feb 2020</time></span>
+          <span class="org-mark"><img class="uber-mark mono-mark" src="assets/experience/uber.png" width="256" height="171" alt="" loading="lazy"></span>
+          <div class="experience-detail">
+            <h3>Uber <span>Machine Learning Engineer</span></h3>
+            <p>I helped design and deliver Uber’s first GPU-based Path Lane Time planner from concept to production, substantially improving on-road performance.</p>
+          </div>
+        </li>
+        <li>
+          <span class="period"><time datetime="2016-08">Aug 2016</time> – <time datetime="2018-05">May 2018</time></span>
+          <span class="org-mark"><img src="assets/experience/cmu.png" width="900" height="900" alt="" loading="lazy"></span>
+          <div class="experience-detail">
+            <h3>Carnegie Mellon University <span>M.S. in Robotics</span></h3>
+            <p>I studied <a href="https://publications.ri.cmu.edu/learning-based-lane-following-and-changing-behaviors-for-autonomous-vehicle" target="_blank" rel="noopener noreferrer">behavior planning and actor prediction</a> for autonomous vehicles with <span class="keep">Prof. <a href="https://www.ri.cmu.edu/directory/john-m-dolan" target="_blank" rel="noopener noreferrer">John Dolan</a></span>. My work focused on applying deep reinforcement learning to <a href="https://publications.ri.cmu.edu/storage/publications/2020/04/2019-IROS-Yilun-Final.pdf" target="_blank" rel="noopener noreferrer" title="Attention-based Hierarchical Deep Reinforcement Learning for Lane Change Behaviors in Autonomous Driving (IROS 2019, PDF)">lane change behavior</a> and end-to-end imitation learning for <a href="https://publications.ri.cmu.edu/storage/publications/2019/11/2019_WACV.pdf" target="_blank" rel="noopener noreferrer" title="Learning On-Road Visual Control for Self-Driving Cars with Auxiliary Tasks (WACV 2019, PDF)">visual control</a>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="period"><time datetime="2015-01">Jan 2015</time> – <time datetime="2015-09">Sep 2015</time></span>
+          <span class="org-mark"><img class="ut-mark" src="assets/experience/ut-austin.png" width="256" height="250" alt="" loading="lazy"></span>
+          <div class="experience-detail">
+            <h3 class="long-title">The University of Texas at Austin <span>Exchange Student &amp; Research Intern</span></h3>
+            <p>I spent nine wonderful months at UT Austin, including seven as a research intern with <span class="keep">Prof. <a href="https://www.cs.utexas.edu/~pstone/" target="_blank" rel="noopener noreferrer">Peter Stone</a></span>. I developed <a href="https://www.cs.utexas.edu/~pstone/Papers/bib2html/b2hd-ALA16-hausknecht2.html" target="_blank" rel="noopener noreferrer">deep imitation learning</a> and reinforcement learning algorithms for <a href="https://www.robocup.org/" target="_blank" rel="noopener noreferrer">RoboCup soccer</a>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="period"><time datetime="2012-08">Aug 2012</time> – <time datetime="2016-07">Jul 2016</time></span>
+          <span class="org-mark"><img class="tsinghua-mark" src="assets/experience/tsinghua.png" width="256" height="256" alt="" loading="lazy"></span>
+          <div class="experience-detail">
+            <h3>Tsinghua University <span>B.E. in Automation</span></h3>
+            <p>I worked on <a href="https://humanoid.robocup.org/qualification/2014/b52f0ffb2ba83ff85581aacf7d3a7bb25708fd4d/TDP.pdf" target="_blank" rel="noopener noreferrer">visual perception for humanoid soccer</a> with Tsinghua Hephaestus. Our team <a href="https://humanoid.robocup.org/hl-2014/results/#:~:text=3rd%20Tsinghua%20Hephaestus" target="_blank" rel="noopener noreferrer" title="RoboCup 2014 · AdultSize · Tsinghua Hephaestus">placed third in the Humanoid League’s AdultSize division at RoboCup 2014 in Brazil</a>. My undergraduate thesis focused on deep reinforcement learning for Atari games.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="entry" id="media" aria-labelledby="media-title" tabindex="-1">
+      <h2 id="media-title">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4.3 20.7h15.2a2.3 2.3 0 0 0 2.3-2.3V4.8a1.5 1.5 0 0 0-1.5-1.5H8.1a1.5 1.5 0 0 0-1.5 1.5v13.6a2.3 2.3 0 0 1-4.6 0V9.3a1 1 0 0 1 1-1h3.6"/>
+          <path d="M10 7.2h4v4h-4zM17 7.4h1.5M17 11h1.5M10 14.4h8.5M10 17.35h6.2"/>
+        </svg>
+        Media
+      </h2>
+      <p class="section-intro">Several publications covered my move from Apple to Tesla, and Elon Musk reposted <a href="https://x.com/SawyerMerritt/status/1995256313593438468" target="_blank" rel="noopener noreferrer">Sawyer Merritt’s report</a>.</p>
+      <!-- Keep the original artwork local. Isolate the ink from the background
+           of raster marks so the same assets work on both page themes. -->
+      <svg class="press-filters" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="ai-era-ink" color-interpolation-filters="sRGB">
+            <feColorMatrix values="0 0 0 0 .86  0 0 0 0 .63  0 0 0 0 .04  0 1.45 0 0 -.27"/>
+          </filter>
+          <filter id="kr-ink" color-interpolation-filters="sRGB">
+            <feColorMatrix values="0 0 0 0 .18  0 0 0 0 .5  0 0 0 0 .99  -1.4 0 0 1.32 0"/>
+          </filter>
+        </defs>
+      </svg>
+      <ul class="press" role="list">
+        <li>
+          <a href="https://www.humanoidsdaily.com/news/apple-robotics-researcher-joins-tesla-optimus-citing-scale-and-sophistication" target="_blank" rel="noopener noreferrer" title="Humanoids Daily · Apple Robotics Researcher Joins Tesla Optimus">
+            <img class="press-logo press-hd" src="assets/media/humanoids-daily.svg" width="412" height="48" alt="Humanoids Daily">
+          </a>
+        </li>
+        <li lang="zh-Hans">
+          <a href="https://www.ithome.com/0/901/646.htm" target="_blank" rel="noopener noreferrer" title="IT之家 · Yilun Chen 加入特斯拉 Optimus 团队">
+            <img class="press-logo press-it" src="assets/media/ithome.svg" width="86" height="36" alt="IT之家">
+          </a>
+        </li>
+        <li lang="zh-Hans">
+          <a href="https://www.sohu.com/a/963121017_473283" target="_blank" rel="noopener noreferrer" title="新智元 · 清华校友加入特斯拉 Optimus">
+            <svg class="press-logo press-ai" viewBox="422 1275 1240 340" role="img" aria-label="新智元">
+              <image href="assets/media/ai-era.jpg" width="2000" height="2000" filter="url(#ai-era-ink)"/>
+            </svg>
+          </a>
+        </li>
+        <li lang="zh-Hans">
+          <a href="https://www.36kr.com/p/3577704729459844" target="_blank" rel="noopener noreferrer" title="36氪 · 苹果老将跳槽特斯拉Optimus（财联社 AI daily）">
+            <svg class="press-logo press-kr" viewBox="96 83 1280 704" role="img" aria-label="36氪">
+              <image href="assets/media/36kr.png" width="1485" height="871" filter="url(#kr-ink)"/>
+            </svg>
+          </a>
+        </li>
+        <li lang="zh-Hans">
+          <a href="https://www.qbitai.com/2025/12/357943.html#:~:text=Yilun%20Chen%E4%BD%95%E8%AE%B8%E4%BA%BA%E4%B9%9F%EF%BC%9F" target="_blank" rel="noopener noreferrer" title="量子位 · Yilun Chen 何许人也？">
+            <img class="press-logo press-q" src="assets/media/qbitai.png" width="209" height="52" alt="量子位">
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="entry" id="takes" aria-labelledby="takes-title" tabindex="-1">
+      <h2 id="takes-title">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21.6 11.3c0 4.72-4.31 8.55-9.6 8.55a10.5 10.5 0 0 1-4-.76L2.6 21l1.65-4.62A7.94 7.94 0 0 1 2.4 11.3c0-4.72 4.3-8.55 9.6-8.55s9.6 3.83 9.6 8.55Z"/>
+          <path stroke-width="2.15" d="M7.8 11.5h.01m4.19 0h.01m4.19 0h.01"/>
+        </svg>
+        Takes
+      </h2>
+      <p class="section-intro">I love writing to think. My posts have drawn likes and reposts from <a href="https://x.com/naval" target="_blank" rel="noopener noreferrer">Naval Ravikant</a> and <a href="https://x.com/elonmusk" target="_blank" rel="noopener noreferrer">Elon Musk</a>.</p>
+      <svg width="0" height="0" class="take-icons" aria-hidden="true">
+        <defs>
+          <g id="take-eye">
+            <path d="M1.8 12S5.3 4.9 12 4.9 22.2 12 22.2 12 18.7 19.1 12 19.1 1.8 12 1.8 12Z"/>
+            <circle cx="12" cy="12" r="3.1"/>
+          </g>
+          <path id="take-heart" d="M12 20.6C8.9 17.7 2.1 13.4 2.1 8.7a5.4 5.4 0 0 1 9.9-3 5.4 5.4 0 0 1 9.9 3c0 4.7-6.8 9-9.9 11.9Z"/>
+          <path id="take-x" d="M18.8 2H22l-7.66 8.75L23.35 22h-7.07l-5.53-7.22L4.43 22H1.22l8.05-9.19L.63 2h7.26l5.02 6.63Zm-1.12 18h1.96L6.88 3.9H4.77Z"/>
+        </defs>
+      </svg>
+
+      <!-- Alternating columns keep the newest pair on top. Dates are Pacific time.
+           Impressions and likes are snapshots from December 27, 2026. -->
+      <div class="takes-grid">
+        <svg class="take-perch" viewBox="0 0 152 68" aria-hidden="true" focusable="false">
+          <!-- The top rule of the cards doubles as the perch. -->
+          <path d="m39 58-1 8-4 1m4-1 4 1m5-7 1 6-3 1m3-1 4 1M106 60l-1 6-4 1m4-1 4 1m6-7 1 6-3 1m3-1 4 1"/>
+          <path class="plumage" d="M31 54 9 61l16-13c5-7 10-12 14-20 2-5 6-7 11-7 5 0 9 4 10 9 1 4-1 7 0 11 2 10-3 18-11 20-7 2-13-2-18-7Z"/>
+          <path class="ink" d="M60 29.5 68 32l-8 1.3ZM35 53 8 63l17-13 15-8Z"/>
+          <path class="plumage" d="M46 37c-6-3-13 1-18 8L18 56c12-2 26-6 29-15"/>
+          <path d="M24 52q9-4 16-10m-9 8 8-5m-3-15c4-5 10-6 14-5m-2 8 4 2m-5 0 2 1.5m-12 18 3 2m1-3 2 2"/>
+          <circle class="ink" cx="54" cy="29.5" r="1.55"/>
+          <path class="plumage" d="M124 55c-3 4-8 7-15 7-10 0-17-6-17-14l1-8c0-6 4-10 10-10 7 0 11 5 16 10l9 8 15 5-5 3-14-1Z"/>
+          <path class="ink" d="M93 37 85 35l8 5ZM124 51l20 3-4 3-21-3Z"/>
+          <path class="plumage" d="M108 45c1 6 9 10 24 8l-12-10c-4-3-10-4-13-1"/>
+          <path d="M129 52q-9-1-15-6m9 6-5-2M96 34q5-3 12 0m-7 8-3 1m5 1-2 1m13 12 2-2m0 3 3-2"/>
+          <circle class="ink" cx="99" cy="37.5" r="1.55"/>
+          <path d="M73 24c4-3 4-6 4-6-5-1-9-3-9-7 0-5 6-9 15-9 9 0 15 3 15 8 0 6-7 9-16 9-1 1-5 4-9 5Z"/>
+          <g class="ink"><circle cx="77" cy="10.5" r="1.1"/><circle cx="83" cy="10.5" r="1.1"/><circle cx="89" cy="10.5" r="1.1"/></g>
+        </svg>
+        <div class="take-column">
+          <article class="take">
+            <div class="take-author">
+              <span class="take-avatar"><img src="assets/yilun-chen.webp" width="1284" height="1926" alt="" loading="lazy"></span>
+              <div>
+                <strong>Yilun Chen</strong>
+                <div class="take-byline">@yilun_chen_ <span aria-hidden="true">·</span> <time datetime="2026-12-13T10:41:02Z">Dec 13, 2026</time></div>
+              </div>
+            </div>
+            <p>I think people haven't internalized how big a change this could bring to robotics.</p>
+            <p>This basically means models can learn general physics and dynamics very efficiently by authoring physics simulation through code, as opposed to direct pixel prediction in image/video space commonly used in World Action Models or World Models.</p>
+            <p>This makes sense as code in physics simulation is orders of magnitude far more sample efficient than pure pixels, with physics law largely compressed in simulation itself.</p>
+            <p>It will be a very interesting topic how to use Inverse Rendering effectively in robotics.</p>
+            <div class="take-meta">
+              <span class="take-stat" aria-label="24,061 impressions as of December 27, 2026" role="img" title="24,061 impressions as of Dec 27, 2026">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#take-eye"/></svg>
+                <b>24.1K</b> <span>impressions</span>
+              </span>
+              <span class="take-stat" aria-label="293 likes as of December 27, 2026" role="img" title="293 likes as of Dec 27, 2026">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#take-heart"/></svg>
+                <b>293</b> <span>likes</span>
+              </span>
+              <a class="take-link" href="https://x.com/yilun_chen_/status/2132063239387406685" target="_blank" rel="noopener noreferrer" aria-label="View on X: Learning physics through simulation">View on <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#take-x"/></svg></a>
+            </div>
+          </article>
+
+          <article class="take">
+            <div class="take-author">
+              <span class="take-avatar"><img src="assets/yilun-chen.webp" width="1284" height="1926" alt="" loading="lazy"></span>
+              <div>
+                <strong>Yilun Chen</strong>
+                <div class="take-byline">@yilun_chen_ <span aria-hidden="true">·</span> <time datetime="2026-11-22T17:40:21Z">Nov 22, 2026</time></div>
+              </div>
+            </div>
+            <p>It’s almost unbelievable to have a CEO that works on so many things but still has this level of understanding of technical details at Tesla. Every time I’m fortunate enough to present to Elon, I’m blown away by how dedicated he is to learn about the technical progress and how much he cares about the low-level details while respecting each engineer’s work. Elon is so unique and It’s such an honor to work for him.</p>
+            <div class="take-meta">
+              <span class="take-stat" aria-label="631,775 impressions as of December 27, 2026" role="img" title="631,775 impressions as of Dec 27, 2026">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#take-eye"/></svg>
+                <b>631.8K</b> <span>impressions</span>
+              </span>
+              <span class="take-stat" aria-label="5,574 likes as of December 27, 2026" role="img" title="5,574 likes as of Dec 27, 2026">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#take-heart"/></svg>
+                <b>5,574</b> <span>likes</span>
+              </span>
+              <a class="take-link" href="https://x.com/yilun_chen_/status/2124558617231925447" target="_blank" rel="noopener noreferrer" aria-label="View on X: Presenting technical progress to Elon">View on <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#take-x"/></svg></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="take-column">
+          <article class="take">
+            <div class="take-author">
+              <span class="take-avatar"><img src="assets/yilun-chen.webp" width="1284" height="1926" alt="" loading="lazy"></span>
+              <div>
+                <strong>Yilun Chen</strong>
+                <div class="take-byline">@yilun_chen_ <span aria-hidden="true">·</span> <time datetime="2026-12-03T02:10:52Z">Dec 2, 2026</time></div>
+              </div>
+            </div>
+            <p>Optimus will have the same long-term memory &amp; planning capability and precise on-device realtime actions. Future will be cool.</p>
+            <div class="take-meta">
+              <span class="take-stat" aria-label="27,561 impressions as of December 27, 2026" role="img" title="27,561 impressions as of Dec 27, 2026">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#take-eye"/></svg>
+                <b>27.6K</b> <span>impressions</span>
+              </span>
+              <span class="take-stat" aria-label="660 likes as of December 27, 2026" role="img" title="660 likes as of Dec 27, 2026">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#take-heart"/></svg>
+                <b>660</b> <span>likes</span>
+              </span>
+              <a class="take-link" href="https://x.com/yilun_chen_/status/2128310973459255806" target="_blank" rel="noopener noreferrer" aria-label="View on X: Memory and planning for Optimus">View on <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#take-x"/></svg></a>
+            </div>
+          </article>
+
+          <article class="take">
+            <div class="take-author">
+              <span class="take-avatar"><img src="assets/yilun-chen.webp" width="1284" height="1926" alt="" loading="lazy"></span>
+              <div>
+                <strong>Yilun Chen</strong>
+                <div class="take-byline">@yilun_chen_ <span aria-hidden="true">·</span> <time datetime="2026-11-20T05:19:31Z">Nov 19, 2026</time></div>
+              </div>
+            </div>
+            <p>The longer I immerse myself in robotics, the more I feel deeply in heart the urge to become full-stack. Robotics is a system problem, and pure model training counts less than even 20% of what really matters.</p>
+            <p>A good working system relies on so many things to be correct: how and what data you collect, what observation/action you choose to use, how you model your robot/environment, what hardware assumption/limits you have, what objective you train on, how to deal with latency, just to name a few. And often times, the bottleneck dynamically shifts, so you have to be sharp enough to pick the right problem to tackle and solve at the right time to push overall progress forward. Remember, one part fails and the entire thing won’t work.</p>
+            <p>You need to have an architectural and high-level view to nudge around for success. This is what makes robotics so hard, but same time so fascinating.</p>
+            <div class="take-meta">
+              <span class="take-stat" aria-label="21,825 impressions as of December 27, 2026" role="img" title="21,825 impressions as of Dec 27, 2026">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#take-eye"/></svg>
+                <b>21.8K</b> <span>impressions</span>
+              </span>
+              <span class="take-stat" aria-label="398 likes as of December 27, 2026" role="img" title="398 likes as of Dec 27, 2026">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#take-heart"/></svg>
+                <b>398</b> <span>likes</span>
+              </span>
+              <a class="take-link" href="https://x.com/yilun_chen_/status/2123647403148644739" target="_blank" rel="noopener noreferrer" aria-label="View on X: Robotics as a systems problem">View on <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#take-x"/></svg></a>
+            </div>
+          </article>
+        </div>
+
+        <article class="take take-career" id="take-career" aria-label="Career update, November 29, 2025" tabindex="-1">
+          <div class="take-story">
+            <div>
+              <div class="take-author">
+                <span class="take-avatar"><img src="assets/yilun-chen.webp" width="1284" height="1926" alt="" loading="lazy"></span>
+                <div>
+                  <strong>Yilun Chen</strong>
+                  <div class="take-byline">@yilun_chen_ <span aria-hidden="true">·</span> <time datetime="2025-11-30T05:59:04Z">Nov 29, 2025</time></div>
+                </div>
+              </div>
+              <p>Career Update: After almost four memorable years, I moved on from Apple last week, closing an unforgettable chapter of my professional journey.</p>
+              <p>I’m sincerely grateful for the opportunities to work on so many amazing projects and products across the company. Though many of them are not public yet (wait for the surprise!), I feel greatly honored to experience, learn and grow from IC to tech lead, from engineering to research, from larger engineering teams to early product incubation and prototyping. Each role has offered me invaluable unique lessons. Above all, my deepest gratitude goes to my colleagues, mentors and friends who made this journey truly unparalleled and meaningful. I’ll miss you all.</p>
+              <p>New Chapter: I’m joining Tesla Optimus AI team to work on humanoid robots.</p>
+            </div>
+            <div>
+              <img class="take-photo" src="assets/tesla-optimus.png" alt="The white Tesla logo on red beside Optimus raising one hand." width="900" height="456" loading="lazy">
+              <p>Humanoids are the ultimate dream of our generation. With the recent breakthrough of LLMs and Physical AI, this dream is finally within reach and it’s on us to make it come true. Tesla has the right combination of software, hardware and AI talents to make it happen - I was totally blown away by the scale and sophistication of the Optimus lab and deep dedication of people when I got to visit the office. My first week was already so much fun and exciting: flat team structure, spontaneous deep technical discussions, direct communications across levels, hardcore building and crazy ideas with super fast iterations. You can feel the energy to change the world here. I really like it so far.</p>
+            </div>
+          </div>
+          <div class="take-meta">
+            <span class="take-stat" aria-label="2.5 million impressions as of December 27, 2026" role="img" title="2.5M impressions as of Dec 27, 2026">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#take-eye"/></svg>
+              <b>2.5M</b> <span>impressions</span>
+            </span>
+            <span class="take-stat" aria-label="10 thousand likes as of December 27, 2026" role="img" title="10K likes as of Dec 27, 2026">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#take-heart"/></svg>
+              <b>10K</b> <span>likes</span>
+            </span>
+            <a class="take-link" href="https://x.com/yilun_chen_/status/1995009665705676937" target="_blank" rel="noopener noreferrer" aria-label="View on X: Joining Tesla from Apple">View on <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#take-x"/></svg></a>
+          </div>
+        </article>
+      </div>
+      <div class="takes-actions" hidden>
+        <button class="takes-toggle" type="button" aria-expanded="false" aria-controls="take-career">Show more</button>
+      </div>
+    </section>
+
+    <section class="entry" id="community" aria-labelledby="community-title" tabindex="-1">
+      <h2 id="community-title">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9" cy="7.6" r="3.9"/>
+          <path d="M1.8 20.5v-1.3c0-3 3.2-5 7.2-5s7.2 2 7.2 5v1.3M15.7 3.9a3.9 3.9 0 0 1 0 7.5M18.1 14.4c2.5.8 4.1 2.5 4.1 4.8v1.3"/>
+        </svg>
+        Community
+      </h2>
+      <p class="section-intro">In my spare time, I give back to my community by sharing what I learn, supporting fellow alumni, and mentoring young professionals.</p>
+
+      <div class="projects">
+        <article class="project">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="8.5" y="5.5" width="30" height="37" rx="3"/>
+            <path d="M15 6v36M6 13h5m-5 7h5m-5 8h5m-5 7h5M27 5.5V17l4-3 4 3V5.5M20 23h13m-13 5h13m-13 5h8"/>
+          </svg>
+          <div>
+            <h3><a href="https://x.com/EmbodiedAIRead" target="_blank" rel="noopener noreferrer">Embodied AI Reading Notes</a><span>@EmbodiedAIRead</span></h3>
+            <p>I <a href="https://www.linkedin.com/posts/yilunc2016_embodied-ai-reading-notes-embodiedairead-share-7349649024204886016-axAE/" target="_blank" rel="noopener noreferrer">share short technical notes</a> on robotics papers, blog posts, and talks, including work on <a href="https://x.com/EmbodiedAIRead/status/2012770636855418983" target="_blank" rel="noopener noreferrer">1X World Model</a>, <a href="https://x.com/EmbodiedAIRead/status/2010238796223394208" target="_blank" rel="noopener noreferrer">GR-Dexter</a>, and <a href="https://x.com/EmbodiedAIRead/status/1992859513326817682" target="_blank" rel="noopener noreferrer">SAM 3</a>. My posts have received millions of views.</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M2 42h44M4 39h40M6 39V21h8v-6h20v6h8v18M4 21h11m18 0h11M3 18h11m20 0h11M11 15h26L24 6 11 15ZM21.5 11.7h5"/>
+            <path d="M14 21v18m20-18v18m-16.5 0V27a6.5 6.5 0 0 1 13 0v12M9 39v-9a2.5 2.5 0 0 1 5 0m20 0a2.5 2.5 0 0 1 5 0v9"/>
+          </svg>
+          <div>
+            <h3><a id="alumni-wechat" href="https://weixin.qq.com/r/oSnn-9PEMY5OrZec93yz" title="WeChat · thaa-nc">Tsinghua Alumni Association of Northern California</a><span lang="zh-Hans"><a href="https://www.tsinghua.org.cn/xyll/dqll/gwxyh/mg/bjz.htm" target="_blank" rel="noopener noreferrer">北加州清华校友会</a></span></h3>
+            <p>As <strong>Vice President and CFO</strong>, I oversee the association’s finances. We bring Tsinghua alumni in the Bay Area together for our <a href="https://mp.weixin.qq.com/s?__biz=MzUyMzgyMDQwNw%3D%3D&amp;idx=1&amp;mid=2247487218&amp;scene=21&amp;sn=6eab9691a01df16b5407511f9123df18" target="_blank" rel="noopener noreferrer">annual summit</a>, talks on <a href="https://mp.weixin.qq.com/s/DofMNwK6kdo3yuYudoGwAg" target="_blank" rel="noopener noreferrer">AI</a> and <a href="https://mp.weixin.qq.com/s/-YyJI3nr3reiqmZSF3jVrQ" target="_blank" rel="noopener noreferrer">entrepreneurship</a>, <a href="https://mp.weixin.qq.com/s?__biz=MzUyMzgyMDQwNw%3D%3D&amp;chksm=fbae920f2535ae6a4399bbd9c9866f575542fb18b3fdb80d731503338eb1320c1e337370e3b5&amp;idx=1&amp;mid=2247488336&amp;sn=62032a1d4dafb5ad0fa4182ab85beb25" target="_blank" rel="noopener noreferrer">hackathons</a>, and <a href="https://mp.weixin.qq.com/s/_AU-J5FEWneJj4bbBrBP0Q" target="_blank" rel="noopener noreferrer">social gatherings</a>.</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 3v3m-8 5 8-5 8 5H16Zm2 0v7m12-7v7m-6-4v2m-9 2h18v3H15zm4 3-3 18m13-18 3 18M18 28l12-4m-13 9 14-4M24 35v3"/>
+            <path d="M13 12 4 9m9 7-9 3m31-7 9-3m-9 7 9 3M4 40q5 3.5 10 0 5 3.5 10 0 5 3.5 10 0 5 3.5 10 0M9 44q2.5 1 5 0 5 3 10 0 5 3 10 0 2.5 1 5 0"/>
+          </svg>
+          <div>
+            <h3><a href="https://www.linghangmentorship.com/english" target="_blank" rel="noopener noreferrer">The Lighthouse Mentorship Program</a><span lang="zh-Hans"><a href="https://www.linghangmentorship.com/" target="_blank" rel="noopener noreferrer">领航计划</a></span></h3>
+            <p>From 2021 to 2025, I served on the <strong>core volunteer team</strong>. Our alumni association co-founded Lighthouse, where senior entrepreneurs and executives mentor small groups of young professionals for career development.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="entry" id="philosophy" aria-labelledby="philosophy-title" tabindex="-1">
+      <h2 id="philosophy-title">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5.95c-2.53-1.9-6.48-2.42-10-1.47v14c3.52-.95 7.47-.43 10 1.47 2.53-1.9 6.48-2.42 10-1.47v-14c-3.52-.95-7.47-.43-10 1.47Zm0 0v14"/>
+        </svg>
+        Philosophy
+      </h2>
+      <p class="section-intro">These are arguments I really like and try to put into practice in daily work and life.</p>
+      <ul class="philosophy-links">
+        <li><a href="https://x.com/pmarca/status/2030949039345467570" target="_blank" rel="noopener noreferrer">Information Consumption</a></li>
+        <li><a href="https://x.com/karpathy/status/1325154823856033793" target="_blank" rel="noopener noreferrer">How to Become an Expert at Anything</a></li>
+        <li><a href="https://x.com/karpathy/status/1894099637218545984" target="_blank" rel="noopener noreferrer">Agency &gt; Intelligence</a></li>
+      </ul>
+    </section>
+
+    <section class="entry" id="personal" aria-labelledby="personal-title" tabindex="-1">
+      <h2 id="personal-title">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="7.1" r="4.1"/>
+          <path d="M4 21v-1c0-3.15 3.58-5.45 8-5.45s8 2.3 8 5.45v1"/>
+        </svg>
+        Personal
+      </h2>
+      <p class="section-intro">Outside work, I enjoy playing sports, trying new foods, reading, and traveling.</p>
+
+      <div class="projects">
+        <section class="project" id="tennis" aria-labelledby="tennis-title" tabindex="-1">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="19"/>
+            <path d="M5.8 29.4A19 19 0 0 0 29.4 5.8M18.6 42.2A19 19 0 0 1 42.2 18.6"/>
+          </svg>
+          <div>
+            <h3 id="tennis-title">Tennis</h3>
+            <p>I began training when I moved to the Bay Area in 2020. Since then, I’ve played regularly in local <a href="https://www.ustanorcal.com/" target="_blank" rel="noopener noreferrer">USTA</a> leagues and tournaments like <a lang="zh-Hans" href="https://mp.weixin.qq.com/s/_jZxS-b3uHIpzmbGPW-ytg" target="_blank" rel="noopener noreferrer">紫荆杯</a>.
+              <span class="keep">My ratings are</span> <span class="tennis-ratings"><span class="rating-badge"><span class="rating-name"><img src="assets/tennis/utr-sports.png" alt="UTR" width="256" height="192"></span> <span class="rating-value"><strong>6.5</strong></span></span> and <span class="rating-badge"><span class="rating-name rating-name-usta">
+                <!-- Official USTA header mark, embedded to keep the badge independent of image requests. -->
+                <img alt="USTA" width="84" height="23"
+                  src="data:image/webp;base64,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">
+              </span> <span class="rating-value"><strong>4.0</strong></span></span>.</span>
+            </p>
+            <div class="tennis-photos" role="group" aria-label="Tennis photos">
+              <a href="assets/tennis/serve.webp">
+                <img src="assets/tennis/serve-thumb.webp" width="540" height="810" alt="Yilun jumping to serve on a sunny outdoor court" loading="lazy" decoding="async">
+              </a>
+              <a href="assets/tennis/volley.webp">
+                <img src="assets/tennis/volley-thumb.webp" width="810" height="540" alt="Yilun reaching for a low volley at the net" loading="lazy" decoding="async">
+              </a>
+              <a href="assets/tennis/forehand.webp">
+                <img src="assets/tennis/forehand-thumb.webp" width="812" height="540" alt="Yilun hitting a forehand in a striped shirt" loading="lazy" decoding="async">
+              </a>
+              <a href="assets/tennis/trophy.webp">
+                <img src="assets/tennis/trophy-thumb.webp" width="540" height="720" alt="Yilun holding a trophy and medal in front of a purple Tsinghua University banner" loading="lazy" decoding="async">
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="photo-viewer" id="tennis-viewer" aria-label="Tennis photos">
+    <span class="photo-count" aria-live="polite" aria-atomic="true"></span>
+    <button type="button" class="photo-close" aria-label="Close photo" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <button type="button" class="photo-prev" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+    </button>
+    <img alt="" draggable="false">
+    <button type="button" class="photo-next" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+  </dialog>
+
+  <dialog class="wechat" id="wechat-account" aria-labelledby="wechat-name" aria-describedby="wechat-help">
+    <form method="dialog">
+      <button type="submit" aria-label="Close" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+    </form>
+    <h2 id="wechat-name" lang="zh-Hans">北加州清华校友会</h2>
+    <p>WeChat Official Account</p>
+    <img src="assets/thaa-nc-wechat.png" width="860" height="860" loading="lazy" alt="WeChat QR code for thaa-nc">
+    <p id="wechat-help">Scan with WeChat or search for <strong>thaa-nc</strong>.</p>
+    <a href="https://weixin.qq.com/r/oSnn-9PEMY5OrZec93yz" target="_blank" rel="noopener noreferrer">Open in WeChat</a>
+  </dialog>
+
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> Yilun Chen</span>
+  </footer>
+</body>
+</html>
