@@ -86,26 +86,6 @@ if (photoViewer?.showModal) {
   });
 }
 
-// WeChat handles the account link directly. Other browsers can show the
-// association's QR code without requiring the visitor to leave the page.
-const alumniWeChat = document.getElementById('alumni-wechat');
-const wechatDialog = document.getElementById('wechat-account');
-if (wechatDialog.showModal && !/MicroMessenger/i.test(navigator.userAgent)) {
-  alumniWeChat.setAttribute('aria-haspopup', 'dialog');
-  alumniWeChat.setAttribute('aria-controls', wechatDialog.id);
-  alumniWeChat.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-    event.preventDefault();
-    wechatDialog.showModal();
-  });
-  wechatDialog.addEventListener('click', event => {
-    if (event.target !== wechatDialog) return;
-    const bounds = wechatDialog.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right ||
-        event.clientY < bounds.top || event.clientY > bounds.bottom) wechatDialog.close();
-  });
-}
-
 const masthead = document.querySelector('.masthead');
 const takesToggle = document.querySelector('.takes-toggle');
 const extraTake = document.getElementById(takesToggle.getAttribute('aria-controls'));

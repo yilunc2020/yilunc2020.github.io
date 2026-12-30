@@ -748,48 +748,7 @@ h1 [lang="zh-Hans"] {
   line-height: 1.15;
 }
 .project h3 span a:hover { text-decoration: underline; text-underline-offset: .2em; }
-.wechat {
-  width: min(23rem, 100% - 2rem);
-  max-height: calc(100dvh - 2rem);
-  padding: 2.25rem 1.25rem 1.5rem;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  color: var(--ink);
-  background: var(--paper);
-  text-align: center;
-  font-size: 1rem;
-  line-height: 1.5;
-}
-.wechat::backdrop { background: rgb(0 0 0 / 42%); }
-.wechat:not([open]) { display: none; }
 html:has(dialog[open]) { overflow: hidden; }
-.wechat h2 { font-size: 1.25rem; line-height: 1.5; letter-spacing: .02em; }
-.wechat h2 + p { margin-top: .2rem; color: var(--secondary); }
-.wechat img {
-  display: block;
-  width: min(100%, 13.5rem);
-  height: auto;
-  margin: 1rem auto;
-  border-radius: .45rem;
-}
-.wechat strong { white-space: nowrap; user-select: all; }
-.wechat a { display: inline-block; margin-top: .8rem; text-decoration: underline; text-underline-offset: .2em; }
-.wechat button {
-  position: absolute;
-  top: .4rem;
-  right: .4rem;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  background: none;
-  border: 0;
-  border-radius: 50%;
-  color: var(--secondary);
-  cursor: pointer;
-}
-.wechat button:hover { background: var(--hover); color: var(--ink); }
 .project p {
   margin-top: .45rem;
   max-width: 55rem;
@@ -832,6 +791,8 @@ html:has(dialog[open]) { overflow: hidden; }
   letter-spacing: normal;
   white-space: nowrap;
 }
+#tennis .rating-badge { text-decoration: none; }
+.rating-badge:is(:hover, :focus-visible) > span { border-color: var(--secondary); }
 .rating-name, .rating-value {
   border: 1px solid color-mix(in srgb, var(--ink) 21%, var(--paper));
   border-radius: .25rem;
