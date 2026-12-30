@@ -1,0 +1,113 @@
+name: Import verified website assets
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-site.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-site:
+    if: github.repository == 'yilunc2020/yilunc2020.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Import and verify the public assets once
+        shell: python
+        run: |
+          from concurrent.futures import ThreadPoolExecutor
+          from hashlib import sha256
+          from pathlib import Path
+          from urllib.request import urlopen
+          import re
+
+          origin = "https://yilunchen.mighty-wasp-9564.chatgpt.site/"
+          expected = {
+              "assets/experience/apple.png": "121e68228f8437b89fd5a3e2e8a0d86ccd2e3cfd751be27f312046f6f5a79384",
+              "assets/experience/cmu.png": "3a34afa07f678d9fb5b2eada8c981403e398daba8b8d324f403536b9db86b25d",
+              "assets/experience/lyft.png": "0a3fd3735ee0e1c16b9727a7af66d706d9c147a7938673208f1bad88b80af502",
+              "assets/experience/tesla.png": "efaf373fc8c4cfe377aab27e09436fa8e37a68f7e842495b574de6ac1f24303e",
+              "assets/experience/tsinghua.png": "f144f10b1541fc575cfaa4dc9a8f975605706aa50946ab6827754e014d14cfe6",
+              "assets/experience/uber.png": "7232c557c4a30b9f85ec84d0742ee2969fd4e988d2d6d804fd44889aea8d9061",
+              "assets/experience/ut-austin.png": "593e10c793889e4a6ea3accc3909bb9f766fc6e1026ebd8e3673e74c49291cbc",
+              "assets/fonts/cjk-name-bold.woff": "0121d89605cb3d977a20a630f0f66afd544aae66fd1df709d1fae1ae52c437cd",
+              "assets/fonts/display-bold-italic.woff2": "9346afbd5d1f8fd270628176f3ce09a5cae2950d289c07859fcbe2c2e91c2ec5",
+              "assets/fonts/display-regular.woff": "c033f0ae51e760685ce1f1b0c4f76b45434747bd8984f4161869bb28793cab3c",
+              "assets/fonts/fraunces-OFL.txt": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b",
+              "assets/fonts/mission-italic.woff": "f84bb783d4a34f039a5d563f8e75eb0327e136f0b202b86a3c6e75752da8764a",
+              "assets/fonts/noto-serif-cjk-OFL.txt": "09bf6d066c657b6873a0b8804130a33ceb4a563c0e24d9509fd887641add4f6c",
+              "assets/fonts/playfair-display-OFL.txt": "566be814f8e96e93dfa16101331557eb6b5467e9e03f627c0910fe93ca12300e",
+              "assets/fonts/roboto-OFL.txt": "061402327a96aadb0bfb694a960ed289ecd38d383e396243831ab81feb109c41",
+              "assets/fonts/roboto-bold.woff2": "93a6bb913ac2c17bfbfbddcad55e4eec9fd94f99117f91c502a427b7d8d2f8d2",
+              "assets/fonts/roboto-regular.woff2": "9cd649c27b800054a336783a1fd029c78703b395e6ebea6ad8b0943d0d4db8b3",
+              "assets/media/36kr.png": "da96a09047ce6347e04c6a38bc2be09d0789678051343a5111cf8a60c318f49b",
+              "assets/media/ai-era.jpg": "ba3d63eb7856fe9d2852844a41164d6921d1fce87699310a8d51336bbe78b777",
+              "assets/media/humanoids-daily.svg": "2e0184833ae2cf921ceef133e854857d976758efd48fbbea60759a41d43bba3f",
+              "assets/media/ithome.svg": "9217154499927719b5ed5bcea696306b6db65173987c5711db624b96a31af4cf",
+              "assets/media/qbitai.png": "b09c05245c961f5ad1af1c87e8a2b27dd906eccbc2f5a4a9a780b800281200f5",
+              "assets/tennis/forehand-thumb.webp": "411d53c3a399070c48151bde2357e293d603264e1fb4e96e2222459dac96f3b2",
+              "assets/tennis/forehand.webp": "9c9ee091ec86912647de3f9557101ed240e757f799ea5bab0baaa90ccf4ae486",
+              "assets/tennis/serve-thumb.webp": "e8de90434d6e7e82d65b2b9408ca0a9519dc83961bf8d420606794f35135c836",
+              "assets/tennis/serve.webp": "1c3c70b4afe9b687b6982f047764c6475f2e5aff73839249657f7ee6fff2a77c",
+              "assets/tennis/trophy-thumb.webp": "8a040cfde8ff2a36311dc20a736ea3541ba81354dd977b72acb3d052361e6bdb",
+              "assets/tennis/trophy.webp": "9861a42831a92e309ced4e680c9f36d4c24afdc0df24a26bd87bfec2244dae73",
+              "assets/tennis/utr-sports.png": "f7c13743a5c1dc6b2626fa5ef8cc17349694e19fe8582d39ccf843658663fa15",
+              "assets/tennis/volley-thumb.webp": "52932c015dd13f9880e496485b80384743b214f6dc94e3592840e0e24927f94f",
+              "assets/tennis/volley.webp": "814096d3e5912f178244886d530a444a77ea20a8f5333f9c64cb55bf848223b5",
+              "assets/tesla-optimus.png": "9a4983b47c3df621b333fbd964e9248e1eb17001b05944f090fc0296fb893cc1",
+              "assets/thaa-nc-wechat.png": "f7bdac684c12fc9d5ecaceb3d07f07a3aff3b50e8f7c13358538e61fb58af579",
+              "assets/yc.svg": "a972c5357413e8f0e3db8c2f77192bb096d6391aa4bffbdd85e7f653247a0eb2",
+              "assets/yilun-chen.webp": "7cc2680f11ab709b124c3d83b6ca83f56b1e7ad2734243e9ea3dfc0f598a1d6d",
+              "site.js": "8bfc4001f2e96ec9a6223346b1251b470c869bcb0886473b9f579373c9c298fa",
+              "styles.css": "fa1884ca473f81c7b08586fe269bf0dfa8e08a7a2cdbdae2151a41884f3ee628",
+          }
+
+          def download(path):
+              with urlopen(origin + path, timeout=35) as response:
+                  data = response.read(400000)
+              if sha256(data).hexdigest() != expected[path]:
+                  raise ValueError("File changed: " + path)
+              return path, data
+
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              files = dict(pool.map(download, expected))
+
+          # Remove the server-backed page counter from this independent site.
+          js = files['site.js']
+          files['site.js'] = js[:js.index(b'// Count a visible')] + js[js.index(b'// Reveal the actual ratings'):]
+          files['styles.css'] = re.sub(rb'#page-views [{][^}]*[}]\n', b'', files['styles.css'])
+          for name, digest in [('site.js', '732e903cda761e494c289db4b3a0c1a22b8b17a352f4bdc12a39479cf6aebb17'), ('styles.css', '45dcc9f5c14ff31f6aa034dab1752a7b695561a843286e9c80340b66dd0198bb')]:
+              if sha256(files[name]).hexdigest() != digest:
+                  raise ValueError("Unexpected output: " + name)
+
+          files['.nojekyll'] = b''
+          files['README.md'] = """# Yilun Chen | 陈逸伦
+
+          [Personal website](https://yilunc2020.github.io/) · Robotics & Machine Learning
+
+          The site is built with HTML, CSS, and JavaScript. GitHub Pages serves the root of the main branch.
+
+          - Edit the text, links, and posts in `index.html`.
+          - Edit typography, responsive layouts, and color themes in `styles.css`.
+          - Edit navigation, the photo viewer, and post controls in `site.js`.
+
+          All images and fonts are included in `assets/`. Font licenses are in `assets/fonts/`.
+
+          To preview the site locally, run `python3 -m http.server 8000` from the repository root and open <http://localhost:8000/>.
+          """.encode()
+          for name, data in files.items():
+              path = Path(name)
+              path.parent.mkdir(parents=True, exist_ok=True)
+              with path.open('xb') as out:
+                  out.write(data)
+          print("Verified and imported", len(files), "files.")
+      - name: Commit the verified static files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets styles.css site.js README.md .nojekyll
+          git commit -m 'Import site images, fonts, styles and interactions for static hosting'
+          git push origin HEAD:main
