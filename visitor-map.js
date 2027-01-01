@@ -55,7 +55,9 @@
 
   async function totals() {
     // The data branch is independent of the GitHub Pages build.
-    const raw = 'https://raw.githubusercontent.com/' + repo + '/visitor-stats/views.json';
+    // Share a five-minute cache window across readers, including long-lived tabs.
+    const windowId = Math.floor(Date.now() / 300000);
+    const raw = 'https://raw.githubusercontent.com/' + repo + '/visitor-stats/views.json?v=' + windowId;
     const api = 'https://api.github.com/repos/' + repo + '/contents/views.json?ref=visitor-stats';
     const data = await readJSON(raw).catch(() => readJSON(api, {Accept: 'application/vnd.github.raw+json'}));
     if (!Number.isSafeInteger(data.total) || data.total < 0) throw Error('Invalid total');
@@ -227,6 +229,10 @@
     button.scrollIntoView({block: 'end', behavior: 'instant'});
     open();
   }
+  // Update the display when a reader returns without recording another view.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && Date.now() - lastRead >= 300000) refresh();
+  });
   window.addEventListener('hashchange', openFromURL);
   openFromURL();
   refresh();
