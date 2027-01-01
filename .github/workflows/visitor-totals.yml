@@ -1,0 +1,61 @@
+name: Refresh visitor totals
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/visitor-totals.yml'
+      - 'visitor-map.js'
+
+concurrency: visitor-totals
+
+jobs:
+  refresh:
+    if: github.repository == 'yilunc2020/yilunc2020.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - name: Fetch public totals and keep only counts by country
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --max-time 20 --retry 2 \
+            'https://librecounter.org/yilunc2020.github.io/siteStats?days=36500' |
+          jq -ecS '
+            def count: type == "number" and . >= 0 and . == floor;
+            select(.total | count)
+            | {total, byCountry: ((.byCountry // {}) | with_entries(
+                select(.key | test("^[A-Z]{2}$"))
+              ))}
+            | select(all(.byCountry[]; count))
+            | select(((.byCountry | add) // 0) <= .total)
+          ' > "$RUNNER_TEMP/totals.json"
+
+      - name: Publish changed counts to a dedicated data branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git init -q -b visitor-stats
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          if git ls-remote --exit-code --heads origin visitor-stats; then
+            git fetch -q --depth=1 origin visitor-stats
+            git checkout -q -B visitor-stats FETCH_HEAD
+          fi
+
+          # A failed upstream request or a temporary zero must not erase history.
+          if test -f views.json; then
+            jq -e --slurpfile old views.json '.total >= $old[0].total' "$RUNNER_TEMP/totals.json" >/dev/null
+          fi
+          cp "$RUNNER_TEMP/totals.json" views.json
+          git add -- views.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m 'Refresh aggregate page views'
+          git push origin HEAD:refs/heads/visitor-stats
